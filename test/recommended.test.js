@@ -9,7 +9,7 @@ import recommended from '../src/configs/recommended.js';
 
 const RECOMMENDED = fileURLToPath(new URL('../src/configs/recommended.js', import.meta.url));
 // Rules that are documented and exported but deliberately left out of `recommended`.
-const OPT_IN = new Set(['text-autospace-initial-value']);
+const OPT_IN = new Set(['line-height-japanese-minimum', 'text-autospace-initial-value']);
 const ruleFiles = readdirSync(new URL('../src/rules/', import.meta.url)).map((f) => f.replace(/\.js$/, ''));
 
 test('every rule is exported, documented in both languages and enabled in recommended (except opt-in rules)', () => {

@@ -32,7 +32,7 @@ Each item is meant to be one self-contained change (rule or improvement + tests 
 - [ ] `yu-gothic-weight`: Yu Gothic Regular renders thin on Windows; suggest `"Yu Gothic Medium"` before `"Yu Gothic"` or `font-weight: 500`. Research current Windows 11 behaviour before shipping.
 - [ ] `no-ms-gothic-first` (opt-in): bitmap-hinted MS Gothic/Mincho listed first.
 - [ ] `hanging-punctuation-support`: `hanging-punctuation` is Safari-only; inform rather than fail.
-- [ ] `line-height-japanese-minimum` (opt-in): body `line-height` below ~1.5 for Japanese paragraphs (JLREQ line-gap guidance); configurable threshold.
+- [x] `line-height-japanese-minimum` (opt-in): body `line-height` below 1.5 for Japanese paragraphs (JLREQ § 2.4.2: line gap between half an em and one em); option `minimum`. `normal` is not judged (font-dependent).
 - [ ] `text-justify-inter-character`: `text-align: justify` on Japanese without `text-justify`; check current browser support (Firefox 55+, Chrome 145+) before recommending anything.
 - [ ] `no-legacy-ruby-overhang`: `ruby-overhang` / `ruby-span` / `ruby-merge` support check against browser-compat-data.
 
