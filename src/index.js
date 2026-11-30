@@ -1,5 +1,6 @@
 import fontFeatureSettingsKeepInherited from './rules/font-feature-settings-keep-inherited.js';
 import keepAllNeedsOverflowWrap from './rules/keep-all-needs-overflow-wrap.js';
+import lineHeightJapaneseMinimum from './rules/line-height-japanese-minimum.js';
 import noLineBreakAnywhere from './rules/no-line-break-anywhere.js';
 import noObsoleteWritingMode from './rules/no-obsolete-writing-mode.js';
 import noPaltOnBodyText from './rules/no-palt-on-body-text.js';
@@ -18,6 +19,7 @@ import textSpacingTrimValue from './rules/text-spacing-trim-value.js';
 const plugins = [
   fontFeatureSettingsKeepInherited,
   keepAllNeedsOverflowWrap,
+  lineHeightJapaneseMinimum,
   noLineBreakAnywhere,
   noObsoleteWritingMode,
   noPaltOnBodyText,

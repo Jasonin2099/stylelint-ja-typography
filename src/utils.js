@@ -169,3 +169,29 @@ export function subjectCompounds(selector) {
 
 export const isString = (v) => typeof v === 'string';
 export const isStringOrRegExp = (v) => typeof v === 'string' || v instanceof RegExp;
+
+export const DEFAULT_BODY_ELEMENTS = [
+  'html', 'body', 'main', 'article', 'section', 'p', 'li', 'dd', 'dt', 'td', 'th',
+  'blockquote', 'figcaption', 'div',
+];
+
+/**
+ * True when a selector's subject is a plain body-text element (`p`, `body`,
+ * `*`, `:root`, `:where(p, li)` …) without a class, id or other attribute.
+ */
+export function isBodySelector(selector, bodyElements) {
+  return subjectCompounds(selector).some((compound) => {
+    let body = false;
+    for (const node of compound) {
+      if (node.type === 'class' || node.type === 'id' || node.type === 'nesting') return false;
+      if (node.type === 'attribute' && node.attribute.toLowerCase() !== 'lang') return false;
+      if (node.type === 'universal') body = true;
+      if (node.type === 'tag' && bodyElements.includes(node.value.toLowerCase())) body = true;
+      if (node.type === 'pseudo' && node.value.toLowerCase() === ':root') body = true;
+      if (node.type === 'pseudo' && /^:(where|is)$/i.test(node.value)) {
+        if (node.nodes.some((s) => isBodySelector(String(s), bodyElements))) body = true;
+      }
+    }
+    return body;
+  });
+}
