@@ -195,3 +195,32 @@ export function isBodySelector(selector, bodyElements) {
     return body;
   });
 }
+
+const LENGTH_RE = /^([+]?(?:\d+\.?\d*|\.\d+))([a-z%]*)$/i;
+
+/** `{ n, unit }` of a non-negative number with an optional unit (`1.5`, `16px`, `120%`), or null. */
+export function parseLength(raw) {
+  const m = String(raw).trim().match(LENGTH_RE);
+  return m ? { n: Number(m[1]), unit: m[2].toLowerCase() } : null;
+}
+
+/** `size/line-height` of a `font` shorthand, or null. */
+export function fontShorthandParts(value) {
+  const m = String(value).match(/(?:^|\s)([+]?[\d.]+[a-z%]*)\s*\/\s*([^\s,]+)/i);
+  return m ? { size: m[1], lineHeight: m[2] } : null;
+}
+
+/** The font size set in the same block, as written (`16px`, `1.125rem` …), or null. */
+export function blockFontSize(decl) {
+  let size = null;
+  for (const d of siblingDecls(decl)) {
+    const p = d.prop.toLowerCase();
+    if (p === 'font-size') size = d.value;
+    if (p === 'font') {
+      const parts = fontShorthandParts(d.value);
+      const m = parts ? null : String(d.value).match(/(?:^|\s)([+]?[\d.]+[a-z%]*)\s+\S/i);
+      size = parts?.size ?? (m ? m[1] : size);
+    }
+  }
+  return size;
+}
