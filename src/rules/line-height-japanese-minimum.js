@@ -1,15 +1,17 @@
 import stylelint from 'stylelint';
 
 import {
+  blockFontSize,
   DEFAULT_BODY_ELEMENTS,
+  fontShorthandParts,
   isBodySelector,
   isIgnoredSelector,
   isJapaneseContext,
   isString,
   isStringOrRegExp,
+  parseLength,
   ruleName as ns,
   ruleUrl,
-  siblingDecls,
 } from '../utils.js';
 
 const {
@@ -30,34 +32,6 @@ export const messages = ruleMessages(ruleName, {
 const meta = { url: ruleUrl(name) };
 
 export const DEFAULT_MINIMUM = 1.5;
-
-const LENGTH_RE = /^([+]?(?:\d+\.?\d*|\.\d+))([a-z%]*)$/i;
-
-function parseLength(raw) {
-  const m = String(raw).trim().match(LENGTH_RE);
-  return m ? { n: Number(m[1]), unit: m[2].toLowerCase() } : null;
-}
-
-/** `size/line-height` of a `font` shorthand, or null. */
-function fontShorthandParts(value) {
-  const m = String(value).match(/(?:^|\s)([+]?[\d.]+[a-z%]*)\s*\/\s*([^\s,]+)/i);
-  return m ? { size: m[1], lineHeight: m[2] } : null;
-}
-
-/** The font size set in the same block, as written (`16px`, `1.125rem` …), or null. */
-function blockFontSize(decl) {
-  let size = null;
-  for (const d of siblingDecls(decl)) {
-    const p = d.prop.toLowerCase();
-    if (p === 'font-size') size = d.value;
-    if (p === 'font') {
-      const parts = fontShorthandParts(d.value);
-      const m = parts ? null : String(d.value).match(/(?:^|\s)([+]?[\d.]+[a-z%]*)\s+\S/i);
-      size = parts?.size ?? (m ? m[1] : size);
-    }
-  }
-  return size;
-}
 
 /**
  * Line height as a multiple of the font size, or null when it cannot be
