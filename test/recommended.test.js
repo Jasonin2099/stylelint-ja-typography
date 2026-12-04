@@ -12,6 +12,7 @@ const RECOMMENDED = fileURLToPath(new URL('../src/configs/recommended.js', impor
 const OPT_IN = new Set([
   'line-height-japanese-minimum',
   'no-letter-spacing-on-body-text',
+  'no-text-orientation-upright-for-latin',
   'text-autospace-initial-value',
 ]);
 const ruleFiles = readdirSync(new URL('../src/rules/', import.meta.url)).map((f) => f.replace(/\.js$/, ''));

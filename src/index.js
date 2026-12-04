@@ -6,6 +6,7 @@ import noLineBreakAnywhere from './rules/no-line-break-anywhere.js';
 import noObsoleteWritingMode from './rules/no-obsolete-writing-mode.js';
 import noPaltOnBodyText from './rules/no-palt-on-body-text.js';
 import noSyntheticItalic from './rules/no-synthetic-italic.js';
+import noTextOrientationUprightForLatin from './rules/no-text-orientation-upright-for-latin.js';
 import paltVpalMatchWritingMode from './rules/palt-vpal-match-writing-mode.js';
 import preferFontKerning from './rules/prefer-font-kerning.js';
 import preferFontVariantEastAsian from './rules/prefer-font-variant-east-asian.js';
@@ -26,6 +27,7 @@ const plugins = [
   noObsoleteWritingMode,
   noPaltOnBodyText,
   noSyntheticItalic,
+  noTextOrientationUprightForLatin,
   paltVpalMatchWritingMode,
   preferFontKerning,
   preferFontVariantEastAsian,
