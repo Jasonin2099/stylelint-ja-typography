@@ -55,6 +55,7 @@ Node.js 22 以上と、Stylelint 16.17 以上・17・18 に対応しています
 | [no-obsolete-writing-mode](docs/rules/no-obsolete-writing-mode.ja.md) | `tb-rl`・`lr-tb` などの古い値を `vertical-rl`・`horizontal-tb` に置き換える | ✅ 🔧 |
 | [no-palt-on-body-text](docs/rules/no-palt-on-body-text.ja.md) | 本文への `palt`・`pkna` を禁止（本文はベタ組みが原則） | ✅ |
 | [no-synthetic-italic](docs/rules/no-synthetic-italic.ja.md) | 字形を傾けて合成される日本語の斜体を禁止 | ✅ |
+| [no-text-orientation-upright-for-latin](docs/rules/no-text-orientation-upright-for-latin.ja.md) | 縦書きのブロック全体や本文への `text-orientation: upright` を報告（欧字の単語が1字ずつ積まれる。JLREQ は単語を90度回転し、正立は短い部分だけ） | |
 | [palt-vpal-match-writing-mode](docs/rules/palt-vpal-match-writing-mode.ja.md) | 縦書きでは `vpal`・`vhal`、横書きでは `palt`・`halt` を使う | ✅ 🔧 |
 | [prefer-font-kerning](docs/rules/prefer-font-kerning.ja.md) | `font-feature-settings` の `"kern"`・`"vkrn"` の代わりに `font-kerning` を使う | ✅ 🔧 |
 | [prefer-font-variant-east-asian](docs/rules/prefer-font-variant-east-asian.ja.md) | `font-feature-settings` の `"pwid"`・`"jp78"`・`"ruby"` などの代わりに `font-variant-east-asian` を使う | ✅ 🔧 |
