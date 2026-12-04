@@ -50,6 +50,7 @@ Or pick rules yourself:
 | [font-feature-settings-keep-inherited](docs/rules/font-feature-settings-keep-inherited.md) | Report `font-feature-settings` lists (or `font` shorthands) that drop an inherited `palt` / `vpal` …, since the property is not merged | ✅ |
 | [keep-all-needs-overflow-wrap](docs/rules/keep-all-needs-overflow-wrap.md) | `word-break: keep-all` must come with `overflow-wrap: anywhere` so unspaced Japanese can still wrap | ✅ |
 | [line-height-japanese-minimum](docs/rules/line-height-japanese-minimum.md) | Report `line-height` below 1.5 (configurable) on Japanese body text; JLREQ sets the line gap between half an em and one em | |
+| [no-break-all-on-mixed-text](docs/rules/no-break-all-on-mixed-text.md) | Report `word-break: break-all` on Japanese text, which also splits English words and numbers; `overflow-wrap: anywhere` stops overflow without that | |
 | [no-letter-spacing-on-body-text](docs/rules/no-letter-spacing-on-body-text.md) | Report `letter-spacing` wider than 0.05em (configurable) on Japanese body text; JLREQ sets running text solid and keeps spaced setting for short headings | |
 | [no-line-break-anywhere](docs/rules/no-line-break-anywhere.md) | Disallow `line-break: anywhere`, which turns off kinsoku (禁則処理) | ✅ |
 | [no-obsolete-writing-mode](docs/rules/no-obsolete-writing-mode.md) | Replace `tb-rl`, `lr-tb` and other SVG 1.1 values with `vertical-rl` / `horizontal-tb` | ✅ 🔧 |
