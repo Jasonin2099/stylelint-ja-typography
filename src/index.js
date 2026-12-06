@@ -1,4 +1,5 @@
 import fontFeatureSettingsKeepInherited from './rules/font-feature-settings-keep-inherited.js';
+import hangingPunctuationJapanese from './rules/hanging-punctuation-japanese.js';
 import keepAllNeedsOverflowWrap from './rules/keep-all-needs-overflow-wrap.js';
 import lineHeightJapaneseMinimum from './rules/line-height-japanese-minimum.js';
 import noBreakAllOnMixedText from './rules/no-break-all-on-mixed-text.js';
@@ -21,6 +22,7 @@ import textSpacingTrimValue from './rules/text-spacing-trim-value.js';
 // See docs/rules/ for documentation.
 const plugins = [
   fontFeatureSettingsKeepInherited,
+  hangingPunctuationJapanese,
   keepAllNeedsOverflowWrap,
   lineHeightJapaneseMinimum,
   noBreakAllOnMixedText,

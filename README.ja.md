@@ -48,6 +48,7 @@ Node.js 22 以上と、Stylelint 16.17 以上・17・18 に対応しています
 | ルール | 内容 | |
 | --- | --- | --- |
 | [font-feature-settings-keep-inherited](docs/rules/font-feature-settings-keep-inherited.ja.md) | 継承した `palt` / `vpal` などを打ち消す `font-feature-settings`（または `font` 一括指定）を報告（このプロパティはマージされない） | ✅ |
+| [hanging-punctuation-japanese](docs/rules/hanging-punctuation-japanese.ja.md) | 日本語のテキストへの `hanging-punctuation: first` / `last` / `force-end` を報告（JLREQ のぶら下げは句読点だけ、収まらないときだけ＝`allow-end`） | |
 | [keep-all-needs-overflow-wrap](docs/rules/keep-all-needs-overflow-wrap.ja.md) | `word-break: keep-all` には `overflow-wrap: anywhere` を付け、スペースのない日本語でも改行できるようにする | ✅ |
 | [line-height-japanese-minimum](docs/rules/line-height-japanese-minimum.ja.md) | 日本語の本文で 1.5（変更可）未満の `line-height` を報告（JLREQ は行間を二分アキ〜全角アキとする） | |
 | [no-break-all-on-mixed-text](docs/rules/no-break-all-on-mixed-text.ja.md) | 日本語のテキストへの `word-break: break-all` を報告（英単語や数字まで途中で改行される。はみ出し対策なら `overflow-wrap: anywhere`） | |
