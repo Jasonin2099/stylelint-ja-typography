@@ -10,6 +10,7 @@ import recommended from '../src/configs/recommended.js';
 const RECOMMENDED = fileURLToPath(new URL('../src/configs/recommended.js', import.meta.url));
 // Rules that are documented and exported but deliberately left out of `recommended`.
 const OPT_IN = new Set([
+  'hanging-punctuation-japanese',
   'line-height-japanese-minimum',
   'no-break-all-on-mixed-text',
   'no-letter-spacing-on-body-text',

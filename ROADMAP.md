@@ -32,7 +32,7 @@ Each item is meant to be one self-contained change (rule or improvement + tests 
 - [ ] `font-family-japanese-localized-name`: families written only with their Japanese name (`"游ゴシック"`) or only with their English name; check how browsers match localized names and decide whether pairing both is needed.
 - [ ] `yu-gothic-weight`: Yu Gothic Regular renders thin on Windows; suggest `"Yu Gothic Medium"` before `"Yu Gothic"` or `font-weight: 500`. Research current Windows 11 behaviour before shipping.
 - [ ] `no-ms-gothic-first` (opt-in): bitmap-hinted MS Gothic/Mincho listed first.
-- [ ] `hanging-punctuation-support`: `hanging-punctuation` is Safari-only; inform rather than fail.
+- [x] `hanging-punctuation-japanese` (opt-in; planned as `hanging-punctuation-support`): a bare "Safari-only" report on every use would be noise, since other browsers just do not hang (BCD 8.1.12: Safari 10+, no Chrome / Firefox). Instead it reports the keywords that do not match JLREQ § 3.8.2 ぶら下げ組 on Japanese text: `first` (also hangs U+3000, so a full-width paragraph indent moves out), `last` (brackets), `force-end` (hangs even when it fits); `allow-end` passes. Support is noted in the docs.
 - [x] `line-height-japanese-minimum` (opt-in): body `line-height` below 1.5 for Japanese paragraphs (JLREQ § 2.4.2: line gap between half an em and one em); option `minimum`. `normal` is not judged (font-dependent).
 - [ ] `text-justify-inter-character`: `text-align: justify` on Japanese without `text-justify`; check current browser support (Firefox 55+, Chrome 145+) before recommending anything.
 - [ ] `no-legacy-ruby-overhang`: `ruby-overhang` / `ruby-span` / `ruby-merge` support check against browser-compat-data.
