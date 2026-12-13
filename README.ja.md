@@ -54,6 +54,7 @@ Node.js 22 以上と、Stylelint 16.17 以上・17・18 に対応しています
 | [no-break-all-on-mixed-text](docs/rules/no-break-all-on-mixed-text.ja.md) | 日本語のテキストへの `word-break: break-all` を報告（英単語や数字まで途中で改行される。はみ出し対策なら `overflow-wrap: anywhere`） | |
 | [no-letter-spacing-on-body-text](docs/rules/no-letter-spacing-on-body-text.ja.md) | 日本語の本文で 0.05em（変更可）より広い `letter-spacing` を報告（JLREQ は本文をベタ組、アキ組は字数の少ない見出しなどとする） | |
 | [no-line-break-anywhere](docs/rules/no-line-break-anywhere.ja.md) | 禁則処理が効かなくなる `line-break: anywhere` を禁止 | ✅ |
+| [no-localized-name-in-local](docs/rules/no-localized-name-in-local.ja.md) | `@font-face` の `local()` に日本語のフォント名を書かない（照合されるのは PostScript 名と米国英語のフルネームだけ） | ✅ |
 | [no-obsolete-writing-mode](docs/rules/no-obsolete-writing-mode.ja.md) | `tb-rl`・`lr-tb` などの古い値を `vertical-rl`・`horizontal-tb` に置き換える | ✅ 🔧 |
 | [no-palt-on-body-text](docs/rules/no-palt-on-body-text.ja.md) | 本文への `palt`・`pkna` を禁止（本文はベタ組みが原則） | ✅ |
 | [no-synthetic-italic](docs/rules/no-synthetic-italic.ja.md) | 字形を傾けて合成される日本語の斜体を禁止 | ✅ |

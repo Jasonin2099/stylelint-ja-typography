@@ -54,6 +54,7 @@ Or pick rules yourself:
 | [no-break-all-on-mixed-text](docs/rules/no-break-all-on-mixed-text.md) | Report `word-break: break-all` on Japanese text, which also splits English words and numbers; `overflow-wrap: anywhere` stops overflow without that | |
 | [no-letter-spacing-on-body-text](docs/rules/no-letter-spacing-on-body-text.md) | Report `letter-spacing` wider than 0.05em (configurable) on Japanese body text; JLREQ sets running text solid and keeps spaced setting for short headings | |
 | [no-line-break-anywhere](docs/rules/no-line-break-anywhere.md) | Disallow `line-break: anywhere`, which turns off kinsoku (禁則処理) | ✅ |
+| [no-localized-name-in-local](docs/rules/no-localized-name-in-local.md) | Disallow Japanese font names in `@font-face` `local()`, which only matches the PostScript name and the US English full name | ✅ |
 | [no-obsolete-writing-mode](docs/rules/no-obsolete-writing-mode.md) | Replace `tb-rl`, `lr-tb` and other SVG 1.1 values with `vertical-rl` / `horizontal-tb` | ✅ 🔧 |
 | [no-palt-on-body-text](docs/rules/no-palt-on-body-text.md) | Disallow `palt`/`pkna` on body text; Japanese running text is set solid (ベタ組み) | ✅ |
 | [no-synthetic-italic](docs/rules/no-synthetic-italic.md) | Disallow italic/oblique on Japanese text, which the browser fakes by skewing glyphs | ✅ |

@@ -5,6 +5,7 @@ import lineHeightJapaneseMinimum from './rules/line-height-japanese-minimum.js';
 import noBreakAllOnMixedText from './rules/no-break-all-on-mixed-text.js';
 import noLetterSpacingOnBodyText from './rules/no-letter-spacing-on-body-text.js';
 import noLineBreakAnywhere from './rules/no-line-break-anywhere.js';
+import noLocalizedNameInLocal from './rules/no-localized-name-in-local.js';
 import noObsoleteWritingMode from './rules/no-obsolete-writing-mode.js';
 import noPaltOnBodyText from './rules/no-palt-on-body-text.js';
 import noSyntheticItalic from './rules/no-synthetic-italic.js';
@@ -28,6 +29,7 @@ const plugins = [
   noBreakAllOnMixedText,
   noLetterSpacingOnBodyText,
   noLineBreakAnywhere,
+  noLocalizedNameInLocal,
   noObsoleteWritingMode,
   noPaltOnBodyText,
   noSyntheticItalic,
