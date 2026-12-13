@@ -10,6 +10,7 @@ export default {
     'ja-typography/font-feature-settings-keep-inherited': true,
     'ja-typography/keep-all-needs-overflow-wrap': true,
     'ja-typography/no-line-break-anywhere': true,
+    'ja-typography/no-localized-name-in-local': true,
     'ja-typography/no-obsolete-writing-mode': true,
     'ja-typography/no-palt-on-body-text': true,
     'ja-typography/no-synthetic-italic': true,
