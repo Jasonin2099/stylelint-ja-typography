@@ -66,6 +66,7 @@ Or pick rules yourself:
 | [text-autospace-initial-value](docs/rules/text-autospace-initial-value.md) | Report `text-autospace: initial` / `revert`, which land on a value the spec (`normal`) and every browser (`no-autospace`) disagree about; with `requireOnRoot`, a Japanese root that never sets it | |
 | [text-combine-upright-supported](docs/rules/text-combine-upright-supported.md) | Report unsupported `text-combine-upright: digits` and legacy `-webkit-text-combine` | ✅ 🔧 |
 | [text-emphasis-position-japanese](docs/rules/text-emphasis-position-japanese.md) | Disallow `text-emphasis-position: under` / `left` on Japanese text, which puts emphasis marks (圏点) below or on the left | ✅ |
+| [text-justify-japanese](docs/rules/text-justify-japanese.md) | Report `text-justify: inter-word` on Japanese text (no word separators, so lines stay unjustified) and `text-justify: none` next to `text-align: justify` | ✅ |
 | [text-spacing-trim-value](docs/rules/text-spacing-trim-value.md) | Report `text-spacing-trim` values browsers drop: not yet implemented (`trim-both`, `trim-all`, `auto`) without a fallback, Editor's-Draft-only per-position keywords, removed or misplaced values | ✅ |
 
 ## Stylelint core rules worth enabling
