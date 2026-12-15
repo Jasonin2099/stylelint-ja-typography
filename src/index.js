@@ -17,6 +17,7 @@ import rubyPositionVertical from './rules/ruby-position-vertical.js';
 import textAutospaceInitialValue from './rules/text-autospace-initial-value.js';
 import textCombineUprightSupported from './rules/text-combine-upright-supported.js';
 import textEmphasisPositionJapanese from './rules/text-emphasis-position-japanese.js';
+import textJustifyJapanese from './rules/text-justify-japanese.js';
 import textSpacingTrimValue from './rules/text-spacing-trim-value.js';
 
 // Each rule module exports a Stylelint plugin created with createPlugin().
@@ -41,6 +42,7 @@ const plugins = [
   textAutospaceInitialValue,
   textCombineUprightSupported,
   textEmphasisPositionJapanese,
+  textJustifyJapanese,
   textSpacingTrimValue,
 ];
 
