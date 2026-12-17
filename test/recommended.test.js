@@ -14,6 +14,7 @@ const OPT_IN = new Set([
   'line-height-japanese-minimum',
   'no-break-all-on-mixed-text',
   'no-letter-spacing-on-body-text',
+  'no-ms-gothic-first',
   'no-text-orientation-upright-for-latin',
   'text-autospace-initial-value',
 ]);
