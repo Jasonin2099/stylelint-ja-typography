@@ -1,0 +1,67 @@
+/**
+ * Shared selector table for Japanese-context detection.
+ * Positive rows are Japanese :lang() / [lang] forms from CSS Selectors Level 4
+ * and BCP 47. Negative rows look similar but are not Japanese.
+ */
+export const JAPANESE_LANG_SELECTORS = [
+  { selector: ':lang(ja)', japanese: true },
+  { selector: ':lang(ja-JP)', japanese: true },
+  { selector: ':lang(ja-Latn-JP)', japanese: true },
+  { selector: ':lang("ja")', japanese: true },
+  { selector: ':lang("ja-JP")', japanese: true },
+  { selector: ":lang('ja')", japanese: true },
+  { selector: ":lang('ja-JP')", japanese: true },
+  { selector: ':lang(JA-jp)', japanese: true },
+  { selector: ':lang(en, ja-JP)', japanese: true },
+  { selector: ':lang(en,ja)', japanese: true },
+  { selector: ':lang("ja", en)', japanese: true },
+  { selector: ':lang( ja-JP )', japanese: true },
+  { selector: ':lang("ja-*")', japanese: true },
+  { selector: 'html:lang(ja)', japanese: true },
+  { selector: ':is(:lang(ja))', japanese: true },
+  { selector: ':where(:lang(ja-JP))', japanese: true },
+  { selector: '[lang="ja"]', japanese: true },
+  { selector: "[lang='ja']", japanese: true },
+  { selector: '[lang=ja]', japanese: true },
+  { selector: '[lang="ja-JP"]', japanese: true },
+  { selector: '[lang|="ja"]', japanese: true },
+  { selector: '[lang|=ja]', japanese: true },
+  { selector: '[lang|="ja-JP"]', japanese: true },
+  { selector: '[lang^="ja-"]', japanese: true },
+  { selector: '[lang^=ja-]', japanese: true },
+  { selector: '[lang^="ja"]', japanese: true },
+  { selector: '[lang="JA-jp" i]', japanese: true },
+  { selector: '[lang="ja" i]', japanese: true },
+  { selector: '[LANG="ja"]', japanese: true },
+  { selector: '[lang = "ja"]', japanese: true },
+
+  { selector: ':lang(jav)', japanese: false },
+  { selector: ':lang(en)', japanese: false },
+  { selector: ':lang(zh)', japanese: false },
+  { selector: ':lang(jpn)', japanese: false },
+  { selector: ':lang(en, zh)', japanese: false },
+  { selector: ':lang("*-JP")', japanese: false },
+  { selector: ':lang(\\*-JP)', japanese: false },
+  { selector: ':lang("*")', japanese: false },
+  { selector: '[lang="java"]', japanese: false },
+  { selector: '[lang="jaeger"]', japanese: false },
+  { selector: '[lang="en-US"]', japanese: false },
+  { selector: '[lang="jpn"]', japanese: false },
+  { selector: '[lang|="en"]', japanese: false },
+  { selector: '[lang^="en"]', japanese: false },
+  { selector: '[lang^="jav"]', japanese: false },
+  { selector: '[lang]', japanese: false },
+  { selector: 'p', japanese: false },
+];
+
+/** Declarations that each Japanese-context rule reports when the selector is Japanese. */
+export const JAPANESE_CONTEXT_RULES = [
+  { ruleName: 'ja-typography/hanging-punctuation-japanese', decl: 'hanging-punctuation: first' },
+  { ruleName: 'ja-typography/line-height-japanese-minimum', decl: 'line-height: 1.2' },
+  { ruleName: 'ja-typography/no-break-all-on-mixed-text', decl: 'word-break: break-all' },
+  { ruleName: 'ja-typography/no-letter-spacing-on-body-text', decl: 'letter-spacing: 0.2em' },
+  { ruleName: 'ja-typography/no-synthetic-italic', decl: 'font-style: italic' },
+  { ruleName: 'ja-typography/text-autospace-initial-value', decl: 'text-autospace: initial' },
+  { ruleName: 'ja-typography/text-emphasis-position-japanese', decl: 'text-emphasis-position: under' },
+  { ruleName: 'ja-typography/text-justify-japanese', decl: 'text-justify: inter-word' },
+];

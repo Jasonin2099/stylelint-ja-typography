@@ -29,7 +29,7 @@ If you *want* Latin words in a Japanese paragraph to be italic, keep `font-style
 
 A stylesheet does not know the language of the HTML, so the rule uses these signals:
 
-- the selector (or an enclosing nested selector) contains `:lang(ja)`, `[lang="ja"]`, `[lang|=ja]` or `[lang^=ja]`;
+- the selector (or an enclosing nested selector) contains a Japanese `:lang()` range or `lang` attribute (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja"]`, `[lang|=ja]`, `[lang^=ja-]`, …);
 - the same block, or an enclosing block in nested CSS, sets `font-family` (or the `font` shorthand) whose **first** family is a known Japanese font (Hiragino, Yu Gothic, Meiryo, Noto Sans JP, BIZ UD, 游ゴシック, any name containing kana or kanji, …);
 - or the `assumeJapanese` option is on.
 

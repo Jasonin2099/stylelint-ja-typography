@@ -27,7 +27,7 @@ Most Japanese pages already type an ASCII space between kanji and Latin text. `t
 
 ## What is reported
 
-Only declarations that look like Japanese text are checked (the same detection as the other rules): a `:lang(ja)` / `[lang="ja"]` selector, a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
+Only declarations that look like Japanese text are checked (the same detection as the other rules): a Japanese `:lang()` / `[lang]` selector (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
 
 - `text-autospace: initial` and `text-autospace: revert`.
 - With `requireOnRoot: true`: when a Japanese rule for `html`, `body`, `:root`, `*`, `:lang(ja)` or `[lang|="ja"]` exists (for example `html:lang(ja) { font-family: "Noto Sans JP"; }`) and no such root rule sets `text-autospace`. Reported once per file, on the first Japanese root rule.

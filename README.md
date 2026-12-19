@@ -93,7 +93,7 @@ Some old Japanese-text CSS is already caught by Stylelint itself, so this plugin
 
 CSS does not know the language of the page. Rules that only make sense for Japanese text (such as `no-synthetic-italic`) treat a declaration as Japanese when:
 
-- its selector uses `:lang(ja)` or a `[lang=ja]` attribute selector, or
+- its selector uses a Japanese `:lang()` range or `lang` attribute (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `:lang(en, ja)`, `[lang="ja-JP"]`, `[lang|="ja"]`, …), or
 - the same block (or an enclosing nested block) sets a Japanese font first in `font-family` / `font`, or
 - the rule's `assumeJapanese` option is `true`.
 
