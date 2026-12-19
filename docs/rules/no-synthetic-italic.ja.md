@@ -29,7 +29,7 @@ W3C 国際化の記事 [Using `<b>` and `<i>` elements](https://www.w3.org/Inter
 
 CSS だけでは HTML の言語がわからないため、次の手がかりを使います。
 
-- セレクター（入れ子の場合は外側のセレクターも）に `:lang(ja)`、`[lang="ja"]`、`[lang|=ja]`、`[lang^=ja]` がある
+- セレクター（入れ子の場合は外側のセレクターも）に日本語の `:lang()` か `lang` 属性がある（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`[lang="ja"]`、`[lang|=ja]`、`[lang^=ja-]` など）
 - 同じブロック、または入れ子の外側のブロックで、`font-family`（または `font` 一括指定）の**最初**のフォントが日本語フォント（ヒラギノ、游ゴシック、メイリオ、Noto Sans JP、BIZ UD、仮名や漢字を含む名前など）
 - `assumeJapanese` オプションが有効
 

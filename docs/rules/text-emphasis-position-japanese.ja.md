@@ -23,7 +23,7 @@ CSS Text Decoration 3 の `text-emphasis-position` は、横組用の `over` / `
 
 ## 報告する内容
 
-日本語のテキストと判断できる宣言だけを調べます（ほかのルールと同じ判定）。`:lang(ja)` / `[lang="ja"]` のセレクター、同じブロックか外側のブロックで `font-family` / `font` の先頭が日本語フォント、または `assumeJapanese: true` のときです。
+日本語のテキストと判断できる宣言だけを調べます（ほかのルールと同じ判定）。日本語の `:lang()` / `[lang]` セレクター（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`[lang="ja-JP"]` など）、同じブロックか外側のブロックで `font-family` / `font` の先頭が日本語フォント、または `assumeJapanese: true` のときです。
 
 - 日本語の規則の `under`。ただし、同じブロックか外側のブロックが縦書きの `writing-mode` を指定している場合（`under` が効かない）は除きます。
 - 日本語の規則の `left`。ただし、同じブロックか外側のブロックが `writing-mode: horizontal-tb` を指定している場合（`left` が効かない）は除きます。

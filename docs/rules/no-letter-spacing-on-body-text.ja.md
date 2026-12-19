@@ -25,7 +25,7 @@
 次のすべてに当てはまる宣言を調べます。
 
 - セレクターが本文を対象にしている：クラス・ID・`lang` 以外の属性が付いていない `html`・`body`・`main`・`article`・`section`・`p`・`li`・`dd`・`dt`・`td`・`th`・`blockquote`・`div`・`*`・`:root`（`:where()` / `:is()` の中も含む）。見出し・キャプション（`figcaption`）・ボタン・ラベルは意図してアキ組にすることがあるので対象外です。一覧は `bodyElements` で変えられます。
-- 日本語の文字列に見える（他のルールと同じ判定です）：`:lang(ja)` / `[lang="ja"]` のセレクター、同じブロックか外側のブロックで先頭に日本語フォントを指定した `font-family` / `font`、または `assumeJapanese: true`。
+- 日本語の文字列に見える（他のルールと同じ判定です）：日本語の `:lang()` / `[lang]` セレクター（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`[lang="ja-JP"]` など）、同じブロックか外側のブロックで先頭に日本語フォントを指定した `font-family` / `font`、または `assumeJapanese: true`。
 - 値を em に直せる：
   - `em`、`ic`（1ic は「水」の送り幅で、日本語フォントでは 1em）、パーセント（[CSS Text 4](https://drafts.csswg.org/css-text-4/#letter-spacing-property) では文字サイズに対する割合。MDN browser-compat-data では Chrome 145・Firefox 133・Safari 17.4 から）。
   - `px`・`rem`・`pt` などは、同じブロックで同じ単位の `font-size`（または `font` ショートハンド）がある場合だけ。例：`font-size: 16px; letter-spacing: 2px` は 0.125em。

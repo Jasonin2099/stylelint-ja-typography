@@ -27,7 +27,7 @@ Only Safari implements `hanging-punctuation` (Safari 10; `force-end` from 16.4; 
 
 ## How Japanese text is detected
 
-Same as the other rules in this plugin: the selector uses `:lang(ja)` / `[lang="ja"]`, or the same block or an enclosing block sets a Japanese font first in `font-family` / `font`, or the `assumeJapanese` option is on. Values with variables are skipped.
+Same as the other rules in this plugin: the selector uses a Japanese `:lang()` / `[lang]` form (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), or the same block or an enclosing block sets a Japanese font first in `font-family` / `font`, or the `assumeJapanese` option is on. Values with variables are skipped.
 
 ## Options
 

@@ -25,7 +25,7 @@ The same section lists where fixed inter-character spacing (アキ組) is used i
 A declaration is checked when all of these hold:
 
 - The selector targets body text: a plain `html`, `body`, `main`, `article`, `section`, `p`, `li`, `dd`, `dt`, `td`, `th`, `blockquote`, `div`, `*` or `:root` (also inside `:where()` / `:is()`), without a class, id or attribute other than `lang`. Headings, captions (`figcaption`), buttons and labels may use spaced setting on purpose. Change the list with `bodyElements`.
-- It looks like Japanese text (the same detection as the other rules): a `:lang(ja)` / `[lang="ja"]` selector, a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
+- It looks like Japanese text (the same detection as the other rules): a Japanese `:lang()` / `[lang]` selector (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
 - The value can be turned into em:
   - `em`, `ic` (one `ic` is the advance of 水, one em in Japanese fonts) or a percentage (relative to the font size in [CSS Text 4](https://drafts.csswg.org/css-text-4/#letter-spacing-property); Chrome 145, Firefox 133, Safari 17.4 per MDN browser-compat-data);
   - `px`, `rem`, `pt` … only when the same block sets `font-size` (or the `font` shorthand) in the same unit, e.g. `font-size: 16px; letter-spacing: 2px` is 0.125em.

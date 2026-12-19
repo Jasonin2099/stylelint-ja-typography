@@ -54,7 +54,94 @@ export function parseFeatureSettings(value) {
   return items;
 }
 
-const JA_LANG_RE = /:lang\(\s*["']?ja\b|\[\s*lang\s*([|^*]?=)\s*["']?ja\b/i;
+/**
+ * True when a BCP 47 language tag or :lang() range names Japanese:
+ * the primary subtag is `ja` (so `ja`, `ja-JP`, `ja-Latn-JP`, `ja-*`).
+ * Region-only wildcards such as `*-JP` are not Japanese.
+ */
+export function isJapaneseLanguageRange(range) {
+  let tag = String(range ?? '').trim();
+  if (
+    (tag.startsWith('"') && tag.endsWith('"') && tag.length >= 2) ||
+    (tag.startsWith("'") && tag.endsWith("'") && tag.length >= 2)
+  ) {
+    tag = tag.slice(1, -1).trim();
+  }
+  tag = tag.replace(/\\(.)/g, '$1').toLowerCase();
+  if (!tag || tag === '*') return false;
+  return tag.split('-')[0] === 'ja';
+}
+
+function unquoteCssString(value) {
+  const v = String(value ?? '');
+  if (
+    (v.startsWith('"') && v.endsWith('"') && v.length >= 2) ||
+    (v.startsWith("'") && v.endsWith("'") && v.length >= 2)
+  ) {
+    return v.slice(1, -1);
+  }
+  return v;
+}
+
+function langPseudoRanges(pseudo) {
+  const ranges = [];
+  for (const arg of pseudo.nodes ?? []) {
+    arg.each((node) => {
+      if (node.type === 'string') ranges.push(unquoteCssString(node.value));
+      else if (node.type === 'tag') ranges.push(node.value);
+    });
+  }
+  return ranges;
+}
+
+function langAttributeIndicatesJapanese(attr) {
+  if (String(attr.attribute ?? '').trim().toLowerCase() !== 'lang') return false;
+  if (!attr.operator || attr.value == null || attr.value === '') return false;
+  const value = String(attr.value).trim();
+  if (attr.operator === '=' || attr.operator === '|=') return isJapaneseLanguageRange(value);
+  if (attr.operator === '^=') {
+    const prefix = value.toLowerCase();
+    return prefix === 'ja' || prefix.startsWith('ja-');
+  }
+  return false;
+}
+
+/**
+ * True when a selector targets Japanese through :lang() or a [lang] attribute.
+ * Covers Selectors Level 4 lists and quoted ranges, BCP 47 tags such as
+ * `ja-JP`, and attribute forms `[lang=ja]`, `[lang|="ja"]`, `[lang^="ja-"]`.
+ */
+export function selectorIndicatesJapanese(selector) {
+  if (!selector) return false;
+  let found = false;
+  try {
+    selectorParser((root) => {
+      root.walkPseudos((pseudo) => {
+        if (found || pseudo.value.toLowerCase() !== ':lang') return;
+        if (langPseudoRanges(pseudo).some(isJapaneseLanguageRange)) found = true;
+      });
+      root.walkAttributes((attr) => {
+        if (found) return;
+        if (langAttributeIndicatesJapanese(attr)) found = true;
+      });
+    }).processSync(selector);
+  } catch {
+    return false;
+  }
+  return found;
+}
+
+function enclosingSelectorsIndicateJapanese(decl) {
+  let n = decl.parent;
+  while (n && n.type !== 'root') {
+    if (n.type === 'rule') {
+      const selectors = Array.isArray(n.selectors) && n.selectors.length > 0 ? n.selectors : [n.selector];
+      if (selectors.some((s) => selectorIndicatesJapanese(s))) return true;
+    }
+    n = n.parent;
+  }
+  return false;
+}
 
 /** Well-known Japanese font families (lower-cased, without quotes). */
 export const JAPANESE_FONTS = [
@@ -93,26 +180,16 @@ export function isJapaneseFont(name) {
   return JAPANESE_FONTS.some((f) => n === f || n.startsWith(`${f} `));
 }
 
-function selectorOf(node) {
-  let n = node;
-  const parts = [];
-  while (n && n.type !== 'root') {
-    if (n.type === 'rule' && n.selector) parts.push(n.selector);
-    n = n.parent;
-  }
-  return parts.join(' ');
-}
-
 /**
  * True when the declaration is (heuristically) styling Japanese text:
  * - option `assumeJapanese: true`, or
- * - the enclosing selector uses :lang(ja) / [lang="ja"], or
+ * - the enclosing selector uses a Japanese :lang() / [lang] form, or
  * - the same block (or an ancestor block) sets a Japanese font first in
  *   font-family / font.
  */
 export function isJapaneseContext(decl, options = {}) {
   if (options.assumeJapanese) return true;
-  if (JA_LANG_RE.test(selectorOf(decl))) return true;
+  if (enclosingSelectorsIndicateJapanese(decl)) return true;
   let n = decl.parent;
   while (n && n.type !== 'root') {
     if (n.nodes) {
