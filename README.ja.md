@@ -93,7 +93,7 @@ Node.js 22 以上と、Stylelint 16.17 以上・17・18 に対応しています
 
 CSS だけではページの言語はわかりません。日本語にだけ当てはまるルール（`no-synthetic-italic` など）は、次のどれかに当てはまる宣言を日本語として扱います。
 
-- セレクターに `:lang(ja)` か `[lang=ja]` などの属性セレクターがある
+- セレクターに日本語の `:lang()` か `lang` 属性がある（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`:lang(en, ja)`、`[lang="ja-JP"]`、`[lang|="ja"]` など）
 - 同じブロック（または入れ子の外側のブロック）で、`font-family`／`font` の最初のフォントが日本語フォント
 - ルールの `assumeJapanese` オプションが `true`
 

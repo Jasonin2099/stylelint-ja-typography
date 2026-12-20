@@ -30,7 +30,7 @@ Browser support for `text-justify`: Firefox 55, Chrome / Edge 145; Safari has no
 
 ## How Japanese text is detected
 
-For `inter-word`, the same as the other rules in this plugin: the selector uses `:lang(ja)` / `[lang="ja"]`, or the same block or an enclosing block sets a Japanese font first in `font-family` / `font`, or the `assumeJapanese` option is on. `text-justify` is inherited, so `inter-word` is reported even without `text-align: justify` in the same block.
+For `inter-word`, the same as the other rules in this plugin: the selector uses a Japanese `:lang()` / `[lang]` form (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), or the same block or an enclosing block sets a Japanese font first in `font-family` / `font`, or the `assumeJapanese` option is on. `text-justify` is inherited, so `inter-word` is reported even without `text-align: justify` in the same block.
 
 ## Options
 

@@ -23,7 +23,7 @@ The initial value is `over right`, so Japanese text is right by default. Problem
 
 ## What is reported
 
-Only declarations that look like Japanese text are checked (the same detection as the other rules): a `:lang(ja)` / `[lang="ja"]` selector, a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
+Only declarations that look like Japanese text are checked (the same detection as the other rules): a Japanese `:lang()` / `[lang]` selector (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
 
 - `under` in a Japanese rule, unless the same or an enclosing block sets a vertical `writing-mode` (where `under` has no effect).
 - `left` in a Japanese rule, unless the same or an enclosing block sets `writing-mode: horizontal-tb` (where `left` has no effect).

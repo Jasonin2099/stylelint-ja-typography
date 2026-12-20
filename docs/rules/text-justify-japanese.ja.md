@@ -30,7 +30,7 @@ JLREQ：「欧文組版の場合のjustificationは，主に単語間の空き�
 
 ## 日本語の判定
 
-`inter-word` については、このプラグインのほかのルールと同じです。セレクターに `:lang(ja)` / `[lang="ja"]` がある、同じブロックか外側のブロックで `font-family` / `font` の先頭に日本語フォントを指定している、または `assumeJapanese` オプションが有効なときに日本語とみなします。`text-justify` は継承されるので、同じブロックに `text-align: justify` がなくても `inter-word` を報告します。
+`inter-word` については、このプラグインのほかのルールと同じです。セレクターに日本語の `:lang()` / `[lang]`（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`[lang="ja-JP"]` など）がある、同じブロックか外側のブロックで `font-family` / `font` の先頭に日本語フォントを指定している、または `assumeJapanese` オプションが有効なときに日本語とみなします。`text-justify` は継承されるので、同じブロックに `text-align: justify` がなくても `inter-word` を報告します。
 
 ## オプション
 

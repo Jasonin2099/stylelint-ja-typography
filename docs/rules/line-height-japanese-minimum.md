@@ -25,7 +25,7 @@ In CSS, `line-height` is the height of the line box (the font size plus the lead
 A declaration is checked when all of these hold:
 
 - The selector targets body text: a plain `html`, `body`, `main`, `article`, `section`, `p`, `li`, `dd`, `dt`, `td`, `th`, `blockquote`, `figcaption`, `div`, `*` or `:root` (also inside `:where()` / `:is()`), without a class, id or attribute other than `lang`. Headings, buttons and other components may be set tighter on purpose. Change the list with `bodyElements`.
-- It looks like Japanese text (the same detection as the other rules): a `:lang(ja)` / `[lang="ja"]` selector, a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
+- It looks like Japanese text (the same detection as the other rules): a Japanese `:lang()` / `[lang]` selector (`:lang(ja)`, `:lang(ja-JP)`, `:lang("ja")`, `[lang="ja-JP"]`, …), a Japanese font first in `font-family` / `font` on the same or an enclosing block, or `assumeJapanese: true`.
 - The value can be turned into a multiple of the font size:
   - a number (`1.3`), a percentage (`130%`), `em`, or `ic` (one `ic` is the advance of 水, which is one em in Japanese fonts);
   - `px`, `rem`, `pt` … only when the same block sets `font-size` (or the `font` shorthand) in the same unit, e.g. `font-size: 16px; line-height: 20px` is 1.25;

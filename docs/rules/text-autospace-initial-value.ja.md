@@ -27,7 +27,7 @@
 
 ## 報告する内容
 
-日本語の文字列に見える宣言だけを調べます（他のルールと同じ判定です）。`:lang(ja)` / `[lang="ja"]` のセレクター、同じブロックか外側のブロックで先頭に日本語フォントを指定した `font-family` / `font`、または `assumeJapanese: true` です。
+日本語の文字列に見える宣言だけを調べます（他のルールと同じ判定です）。日本語の `:lang()` / `[lang]` セレクター（`:lang(ja)`、`:lang(ja-JP)`、`:lang("ja")`、`[lang="ja-JP"]` など）、同じブロックか外側のブロックで先頭に日本語フォントを指定した `font-family` / `font`、または `assumeJapanese: true` です。
 
 - `text-autospace: initial` と `text-autospace: revert`。
 - `requireOnRoot: true` のとき：`html`・`body`・`:root`・`*`・`:lang(ja)`・`[lang|="ja"]` に対する日本語のルール（例：`html:lang(ja) { font-family: "Noto Sans JP"; }`）があり、そのようなルートのルールのどれも `text-autospace` を設定していない場合。1ファイルにつき1回、最初の日本語のルートのルールに対して報告します。
