@@ -42,7 +42,7 @@ Each item is meant to be one self-contained change (rule or improvement + tests 
 - [ ] Fixture-based tests: run every rule against a small corpus of real-world Japanese CSS snippets to catch false positives.
 - [ ] `assumeJapanese` as a shared setting (one place instead of per-rule options).
 - [x] Support `:lang(ja-JP)` / `:lang("ja")` / `[lang="ja-JP"]` variants in a shared test table.
-- [ ] TypeScript type declarations (`index.d.ts`) for the plugin and options.
+- [x] TypeScript type declarations (`index.d.ts`) for the plugin and options.
 - [ ] Docs site generated from `docs/rules` with side-by-side rendered examples.
 - [ ] Check docs links in CI.
 - [ ] Release workflow (npm provenance) — only after the first release is approved.
