@@ -86,8 +86,10 @@ const rec: RecommendedConfig = recommended;
 const config: Config = {
   plugins: pluginList,
   rules,
-  extends: [rec],
+  extends: ['stylelint-ja-typography/recommended'],
 };
+
+const fromRecommended: Config = rec;
 
 void firstName;
 void config;
