@@ -1,0 +1,22 @@
+/*
+ * Intentional mistakes. The fixture harness lints this file only to prove
+ * that recommended still reports real problems; it is not part of the
+ * zero-warning corpus.
+ */
+
+body {
+  font-feature-settings: "palt";
+}
+
+.v {
+  writing-mode: tb-rl;
+  font-feature-settings: "palt";
+}
+
+h1 {
+  word-break: keep-all;
+}
+
+:lang(ja) em {
+  font-style: italic;
+}

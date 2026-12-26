@@ -1,0 +1,60 @@
+/*
+ * Vertical writing (縦組み / tategaki).
+ *
+ * Use writing-mode: vertical-rl (not the obsolete tb-rl), vpal with vertical
+ * type, text-orientation: mixed so Latin words rotate, and
+ * text-combine-upright: all for tate-chu-yoko digit pairs. Ruby stays on
+ * the right (over). Short acronyms may stand upright; whole paragraphs do not.
+ */
+
+.tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+  line-height: 1.9;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+  text-emphasis-position: over right;
+}
+
+.tategaki-heading {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-feature-settings: "vpal";
+  font-kerning: normal;
+  letter-spacing: 0.08em;
+}
+
+/* Two-digit numbers stay upright in the vertical line (縦中横). */
+.tategaki .tcy,
+.tcy {
+  text-combine-upright: all;
+  -webkit-text-combine: horizontal;
+}
+
+.tategaki .acronym {
+  /* Short run only; mixed remains the default for the paragraph. */
+  text-orientation: upright;
+}
+
+.tategaki ruby,
+.tategaki rt {
+  ruby-position: over;
+}
+
+.tategaki-lr {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+}
+
+@font-face {
+  font-family: "Novel Mincho";
+  src:
+    local("Yu Mincho"),
+    local("YuMincho-Regular"),
+    local("Hiragino Mincho ProN W3"),
+    local("HiraMinProN-W3");
+  font-weight: 400;
+  font-style: normal;
+}

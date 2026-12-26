@@ -1,0 +1,39 @@
+/*
+ * Horizontal literary / novel page set in mincho.
+ *
+ * Body copy uses a mincho stack, generous line-height, ruby above the base,
+ * and emphasis marks above the line. Localized Japanese names are fine in
+ * font-family; @font-face local() uses the US English / PostScript names.
+ */
+
+.novel {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "游明朝", serif;
+  font-size: 1.0625rem;
+  line-height: 2;
+  letter-spacing: 0;
+  line-break: strict;
+  hanging-punctuation: allow-end;
+  text-spacing-trim: normal;
+  font-variant-east-asian: jis04;
+}
+
+.novel p {
+  text-align: justify;
+  text-justify: inter-character;
+}
+
+.novel ruby {
+  ruby-position: over;
+}
+
+.novel em {
+  font-style: normal;
+  text-emphasis: filled circle;
+  text-emphasis-position: over right;
+}
+
+@font-face {
+  font-family: "Novel Text";
+  src: local("Yu Mincho"), local("YuMincho-Regular");
+  font-weight: 400;
+}

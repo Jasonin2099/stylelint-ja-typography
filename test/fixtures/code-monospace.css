@@ -1,0 +1,43 @@
+/*
+ * Code and monospace blocks on Japanese pages.
+ *
+ * Use a CJK-capable mono stack, reset proportional features, and leave body
+ * tracking and palt off source listings. MS Gothic is acceptable here as a
+ * late monospace fallback (fixed-pitch listings), not as the first UI font.
+ */
+
+pre,
+code,
+kbd,
+samp {
+  font-family: "UDEV Gothic", "Source Han Code JP", "BIZ UDGothic", ui-monospace, "MS Gothic", monospace;
+  font-feature-settings: normal;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  line-height: 1.6;
+  tab-size: 2;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+pre {
+  padding: 1em 1.25em;
+  overflow: auto;
+  background: #f6f8fa;
+  line-break: strict;
+}
+
+:not(pre) > code {
+  padding: 0.15em 0.35em;
+  font-size: 0.9em;
+}
+
+.sample-output {
+  font-family: "Osaka-Mono", "MS Gothic", monospace;
+  white-space: pre-wrap;
+}
+
+.prose pre code {
+  font-feature-settings: normal;
+  font-kerning: none;
+}

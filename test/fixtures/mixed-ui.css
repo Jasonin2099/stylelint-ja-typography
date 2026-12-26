@@ -1,0 +1,80 @@
+/*
+ * Mixed Japanese / Latin UI: navigation, buttons, forms, tables.
+ *
+ * palt belongs on short labels (.c-button, .site-nav a), not on body, td or
+ * other running-text subjects. Latin italic is scoped with :lang(en).
+ */
+
+:root {
+  --font-ui: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+}
+
+.site-header {
+  font-family: var(--font-ui);
+}
+
+.site-nav a {
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-feature-settings: "palt";
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.c-button {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-feature-settings: "palt";
+  font-kerning: normal;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.c-button:lang(ja) {
+  font-style: normal;
+}
+
+.form-label {
+  font-family: "Yu Gothic", "Hiragino Sans", sans-serif;
+  font-weight: 500;
+}
+
+.form-help {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.product-name:lang(en) {
+  font-family: Inter, "Helvetica Neue", sans-serif;
+  font-style: italic;
+}
+
+table.data {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+th,
+td {
+  padding: 0.5em 0.75em;
+  /* Running table text stays solid: no palt on td/th. */
+}
+
+.badge {
+  font-feature-settings: "palt";
+  font-size: 0.75rem;
+}
+
+[lang="ja-JP"] .ui-kicker,
+:lang(ja-JP) .ui-kicker {
+  font-family: "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  letter-spacing: 0.12em;
+  font-feature-settings: "palt";
+}
+
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  font-family: "Yu Gothic Medium", "Yu Gothic", "Hiragino Sans", sans-serif;
+}
