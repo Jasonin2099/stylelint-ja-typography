@@ -1,0 +1,56 @@
+/*
+ * Headings with proportional Japanese metrics.
+ *
+ * palt belongs on short headings and labels, not on body copy. keep-all on
+ * headings still needs overflow-wrap so unspaced Japanese can wrap. A child
+ * that sets another OpenType feature must repeat palt: font-feature-settings
+ * is replaced, not merged.
+ */
+
+:where(h1, h2, h3, h4):lang(ja),
+:where(h1, h2, h3, h4)[lang|="ja"] {
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  font-feature-settings: "palt";
+  letter-spacing: 0.04em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h2 .heading-num {
+  /* Repeat palt so tabular figures do not drop the inherited heading feature. */
+  font-feature-settings: "palt", "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (word-break: auto-phrase) {
+  :where(h1, h2, h3):lang(ja) {
+    /* Phrase breaking is a heading enhancement; keep-all + overflow-wrap is the base. */
+    word-break: auto-phrase;
+  }
+}
+
+.page-title {
+  font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  font-feature-settings: "palt";
+  font-kerning: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.page-title code {
+  /* Turning palt off on purpose is a decision, not an accidental drop. */
+  font-feature-settings: "palt" 0;
+  font-family: ui-monospace, monospace;
+}

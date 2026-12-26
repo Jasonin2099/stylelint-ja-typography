@@ -1,0 +1,111 @@
+/*
+ * Modern Japanese article / body typography.
+ *
+ * Running text stays solid (ベタ組み): no palt, tracking stays within 0.05em,
+ * and line-height sits in JLREQ's 1.5–2 range. Kinsoku stays on (line-break
+ * is strict, never anywhere). text-justify is left at auto so the browser
+ * can pick a Japanese method; inter-word would do nothing useful here.
+ */
+
+html:lang(ja),
+html[lang|="ja"] {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+}
+
+body {
+  margin: 0;
+  color: #1a1a1a;
+  background: #fff;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-justify: auto;
+  hanging-punctuation: allow-end;
+  text-spacing-trim: space-all;
+  text-autospace: normal;
+  font-kerning: normal;
+  text-emphasis-position: over right;
+}
+
+@supports (text-spacing-trim: trim-start) {
+  body {
+    /* trim-start ships in Chromium; space-all above is the fallback. */
+    text-spacing-trim: trim-start;
+  }
+}
+
+article {
+  max-width: 40em;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+article p {
+  margin-block: 0 1.2em;
+  text-align: justify;
+}
+
+article p + p {
+  text-indent: 1em;
+}
+
+:lang(ja) em,
+:lang(ja) i {
+  /* Japanese fonts have no italic face; weight replaces a synthetic slant. */
+  font-style: normal;
+  font-weight: 700;
+}
+
+:lang(ja) em.allow-oblique {
+  /* Italic is acceptable when synthesis is turned off. */
+  font-style: italic;
+  font-synthesis-style: none;
+}
+
+:lang(en) em,
+:lang(en) cite {
+  font-style: italic;
+}
+
+blockquote {
+  margin: 1.5em 0;
+  padding-inline-start: 1em;
+  border-inline-start: 3px solid #ccc;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+  line-height: 1.9;
+}
+
+figcaption {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  /* JLREQ allows spaced setting on short captions. */
+  letter-spacing: 0.08em;
+}
+
+ruby {
+  ruby-position: over;
+  font-variant-east-asian: ruby;
+}
+
+rt {
+  font-size: 0.5em;
+}
+
+.article-lead {
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+
+a {
+  overflow-wrap: anywhere;
+}
+
+em.kenten {
+  font-style: normal;
+  text-emphasis: filled sesame;
+  text-emphasis-position: over right;
+}

@@ -39,7 +39,7 @@ Each item is meant to be one self-contained change (rule or improvement + tests 
 
 ## Infrastructure
 
-- [ ] Fixture-based tests: run every rule against a small corpus of real-world Japanese CSS snippets to catch false positives.
+- [x] Fixture-based tests: run every rule against a small corpus of real-world Japanese CSS snippets to catch false positives.
 - [ ] `assumeJapanese` as a shared setting (one place instead of per-rule options).
 - [x] Support `:lang(ja-JP)` / `:lang("ja")` / `[lang="ja-JP"]` variants in a shared test table.
 - [ ] TypeScript type declarations (`index.d.ts`) for the plugin and options.
